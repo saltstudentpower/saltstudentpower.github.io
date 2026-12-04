@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SALT is a student-led group where high school students build leadership skills and organize for change.">
+<meta name="theme-color" content="#ffc700">
 <title>SALT: Student Association for Leadership and Transformation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +84,63 @@ main{overflow-x:hidden;overflow-x:clip}
 .blue li{margin:.35rem 0}
 .blue h2{font-size:1.6rem;margin:1.75rem 0 .75rem}
 
+.hero .btn{margin-top:1.25rem}
+.hero .btn:hover,.apply .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.apply{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin:2rem 0;padding:1.5rem;background:var(--yellow);color:var(--ink);border-left:8px solid var(--blue)}
+.apply h2{font-size:1.8rem;margin-bottom:.5rem;color:var(--blue)}
+.apply p{margin:0 0 1rem}
+.qr{margin:0;width:10rem}
+.qr svg{display:block;width:100%;height:auto}
+.qr figcaption{margin-top:.5rem;font-weight:700;text-align:center}
+html{scroll-behavior:smooth}
+::selection{background:var(--yellow);color:var(--ink)}
+.btn{box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+nav a.pill{background:var(--yellow);color:var(--ink);border-bottom-color:transparent;box-shadow:3px 3px 0 var(--blue);margin-left:.5rem;transition:transform .15s,box-shadow .15s}
+nav a.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--blue);border-bottom-color:transparent}
+.hero .wrap{position:relative}
+.sticker{position:absolute;top:-.25rem;right:1.25rem;background:var(--blue);color:var(--yellow);font-family:var(--display);font-size:1rem;padding:.4rem .8rem;transform:rotate(6deg);transition:transform .2s}
+.sticker:hover{transform:rotate(-3deg) scale(1.05)}
+.say{padding:3.5rem 0 1rem}
+.say p{max-width:20ch;margin:0;font-family:var(--display);font-size:clamp(2rem,7.5vw,4.2rem);line-height:1.02;color:var(--head);border-left:12px solid var(--yellow);padding-left:1rem}
+.go a{transition:filter .2s}
+.go a:hover{filter:brightness(1.1)}
+.go .d{background:var(--sky);color:var(--ink)}
+.go .d h3{color:var(--blue)}
+@media (min-width:48rem){.go .d{grid-column:1/-1;min-height:8rem}.go .d h3{font-size:3rem}}
+.sec{font-size:clamp(2.2rem,8vw,4rem);color:var(--head);margin:3.5rem 0 1rem}
+.item{display:grid;grid-template-columns:5.5rem 1fr;gap:1.25rem;padding:1.25rem 0;border-top:4px solid var(--yellow)}
+.stub{background:var(--blue);color:var(--yellow);font-family:var(--display);text-align:center;line-height:1;padding:.7rem .4rem;align-self:start;transition:transform .2s}
+.stub b{display:block;font-weight:400;font-size:2.2rem}
+.item:hover .stub{transform:rotate(-4deg)}
+.item h3{font-size:1.5rem;margin-bottom:.4rem;color:var(--head)}
+.item p{margin:0 0 .6rem}
+.item a.more{font-weight:700;color:var(--head);text-underline-offset:4px;text-decoration-thickness:3px;text-decoration-color:var(--yellow)}
+.empty{border-left:8px solid var(--yellow);background:rgba(143,184,232,.25);padding:1.25rem}
+.empty p{margin:0 0 1rem}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:2rem}
+.gallery:empty{display:none}
+@media (min-width:48rem){.gallery{grid-template-columns:repeat(3,1fr)}}
+.gallery figure{margin:0;overflow:hidden;background:var(--sky);aspect-ratio:4/5}
+.gallery figure:nth-child(4n+1){grid-column:span 2;aspect-ratio:16/10}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gallery figure:hover img{transform:scale(1.05)}
+.apply{padding:2rem 1.5rem;box-shadow:10px 10px 0 var(--blue);margin:2.5rem 10px 3rem 0}
+.apply h2{font-size:clamp(2.4rem,10vw,4rem);line-height:1}
+.apply .btn{font-size:1.15rem;padding:1.1rem 1.75rem}
+.qr{width:11rem}
+.faq{max-width:44rem}
+.faq details{border-top:4px solid var(--yellow);padding:1rem 0}
+.faq details:last-child{border-bottom:4px solid var(--yellow)}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:1.2rem;line-height:1.2;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--head);font-size:1.6rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--head)}
+.faq details p{margin:.75rem 0 0}
+.faq a{font-weight:700}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img,.stub,.sticker,.btn,nav a.pill,.faq summary::after{transition:none}}
 footer{background:var(--deep);color:#eaf1fc;padding:2rem 0}
 footer p{margin:.25rem 0}
 footer a{color:var(--yellow)}
@@ -95,7 +154,7 @@ footer a{color:var(--yellow)}
   <div class="wrap">
     <a class="mark" href="#home" aria-label="SALT home">SALT</a>
     <nav aria-label="Main">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#campaigns">Health survey</a><a href="#join">Get involved</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#updates">Updates</a><a href="#gallery">Gallery</a><a href="#join">Get involved</a><a class="pill" href="https://bit.ly/4hrYLIc" rel="noopener">Apply</a>
     </nav>
   </div>
 </header>
@@ -105,8 +164,10 @@ footer a{color:var(--yellow)}
     <section class="hero">
       <div class="wrap">
         <h1>SALT</h1>
+        <span class="sticker">Student-led</span>
         <p class="full">Student Association for Leadership and Transformation</p>
         <p class="tag">Students leading change in our schools and communities.</p>
+        <a class="btn" href="https://bit.ly/4hrYLIc" rel="noopener">Apply to SALT</a>
       </div>
     </section>
     <div class="ticker" aria-hidden="true">
@@ -117,6 +178,11 @@ footer a{color:var(--yellow)}
         <span>Listen</span><i></i><span>Lead</span><i></i><span>Transform</span><i></i>
       </div>
     </div>
+    <section class="say">
+      <div class="wrap">
+        <p>Students decide what needs to change. SALT is how we make it happen.</p>
+      </div>
+    </section>
     <section class="now">
       <div class="wrap">
         <h2>What affects your health?</h2>
@@ -126,8 +192,9 @@ footer a{color:var(--yellow)}
     </section>
     <div class="go">
       <a class="a" href="#about"><h3>About us</h3><p>Who we are and how we work.</p></a>
-      <a class="b" href="#campaigns"><h3>Health survey</h3><p>Our current campaign.</p></a>
-      <a class="c" href="#join"><h3>Get involved</h3><p>Follow along and join in.</p></a>
+      <a class="b" href="#updates"><h3>Updates and events</h3><p>What’s new and what’s coming up.</p></a>
+      <a class="c" href="#gallery"><h3>Gallery</h3><p>SALT in photos.</p></a>
+      <a class="d" href="#join"><h3>Get involved</h3><p>Apply, ask questions, join in.</p></a>
     </div>
   </div>
 
@@ -141,6 +208,52 @@ footer a{color:var(--yellow)}
           <div class="row"><h2>Listen</h2><p>We ask students what their communities need and what they want changed.</p></div>
           <div class="row"><h2>Lead</h2><p>Members grow as leaders by running meetings, projects, and campaigns.</p></div>
           <div class="row"><h2>Transform</h2><p>We turn student priorities into real action and keep track of what changes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-updates" class="view" hidden>
+    <div class="page">
+      <div class="wrap">
+        <h1 tabindex="-1">Latest From SALT</h1>
+        <p class="lead">News from our students and partners.</p>
+        <!-- To add news: copy one .item block below and put the newest first. -->
+        <div class="item">
+          <div class="stub"><span>Sep</span><b>1</b></div>
+          <div>
+            <h3>Applications for SALT</h3>
+            <p>Urban Core Collective shared the call for high school students who are ready to speak up and build leadership skills to apply for SALT.</p>
+            <a class="more" href="#join">See how to apply</a>
+          </div>
+        </div>
+        <div class="item">
+          <div class="stub"><span>Aug</span><b>7</b></div>
+          <div>
+            <h3>Health survey for Kent County</h3>
+            <p>We joined Urban Core Collective to ask people what affects their health. The survey takes about 15 minutes and is anonymous.</p>
+            <a class="more" href="#campaigns">Read about the survey</a>
+          </div>
+        </div>
+        <h2 class="sec">Upcoming events</h2>
+        <div id="events"></div>
+        <div class="empty" id="no-events">
+          <p><strong>No events are posted yet.</strong> Follow us on Instagram to hear first when something is scheduled.</p>
+          <a class="btn" href="https://www.instagram.com/salt.studentpower/" rel="noopener">Follow us on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-gallery" class="view" hidden>
+    <div class="page">
+      <div class="wrap">
+        <h1 tabindex="-1">Gallery</h1>
+        <p class="lead">SALT students at meetings, projects, and out in the community.</p>
+        <div class="gallery" id="photos"></div>
+        <div class="empty" id="no-photos">
+          <p><strong>Photos are on the way.</strong> See what we’re up to on Instagram in the meantime.</p>
+          <a class="btn" href="https://www.instagram.com/salt.studentpower/" rel="noopener">Follow us on Instagram</a>
         </div>
       </div>
     </div>
@@ -170,9 +283,27 @@ footer a{color:var(--yellow)}
     <div class="page">
       <div class="wrap">
         <h1 tabindex="-1">Get involved</h1>
-        <p class="lead">The easiest way to find out what’s happening is to follow us on Instagram.</p>
-        <p>Send us a message there if you want to join, bring SALT to your school, or work with us on a project.</p>
+        <p class="lead">SALT is for high school students who are ready to speak up, build leadership skills, and meet other young leaders.</p>
+        <div class="apply">
+          <div>
+            <h2>Ready to speak up?</h2>
+            <p>Tap the button or scan the code with your phone’s camera.</p>
+            <a class="btn" href="https://bit.ly/4hrYLIc" rel="noopener">Apply to SALT</a>
+          </div>
+          <figure class="qr"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code to apply to SALT"><rect width="29" height="29" fill="#fff"/><path fill="#1f47b5" d="M2 2h7v1h-7zM10 2h1v1h-1zM13 2h3v1h-3zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM16 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h1v1h-1zM14 4h2v1h-2zM17 4h2v1h-2zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM14 5h1v1h-1zM17 5h2v1h-2zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h1v1h-1zM18 9h1v1h-1zM2 10h2v1h-2zM5 10h2v1h-2zM8 10h1v1h-1zM11 10h7v1h-7zM20 10h1v1h-1zM26 10h1v1h-1zM6 11h1v1h-1zM9 11h3v1h-3zM14 11h5v1h-5zM21 11h5v1h-5zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h3v1h-3zM17 12h3v1h-3zM23 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h4v1h-4zM3 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h2v1h-2zM5 15h3v1h-3zM9 15h3v1h-3zM13 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h3v1h-3zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h2v1h-2zM22 16h5v1h-5zM2 17h1v1h-1zM7 17h1v1h-1zM9 17h4v1h-4zM14 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h2v1h-2zM5 18h5v1h-5zM12 18h2v1h-2zM15 18h1v1h-1zM18 18h5v1h-5zM24 18h2v1h-2zM10 19h1v1h-1zM12 19h1v1h-1zM17 19h2v1h-2zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM22 21h1v1h-1zM25 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM17 22h6v1h-6zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM18 23h1v1h-1zM20 23h1v1h-1zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM11 24h1v1h-1zM13 24h3v1h-3zM18 24h2v1h-2zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h4v1h-4zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg><figcaption>Scan to apply</figcaption></figure>
+        </div>
+        <p>Have questions, or want to bring SALT to your school? Send us a message on Instagram.</p>
         <a class="btn" href="https://www.instagram.com/salt.studentpower/" rel="noopener">Follow @salt.studentpower</a>
+        <h2 class="sec">Questions</h2>
+        <div class="faq">
+          <details><summary>Who can join SALT?</summary><p>SALT is for high school students who are ready to speak up, build leadership skills, and connect with other young people.</p></details>
+          <details><summary>How do I apply?</summary><p>Tap Apply to SALT above, or scan the QR code with your phone’s camera. The application opens on its own page.</p></details>
+          <details><summary>What does SALT do?</summary><p>We listen to students, name what matters most to them, and organize to make it happen. Every member has a voice and a role.</p></details>
+          <details><summary>What is the health survey?</summary><p>It’s the 2026 Kent County Community Health Needs Assessment. It takes about 15 minutes, answers are anonymous, and you can skip any question. <a href="#campaigns">Read more</a>.</p></details>
+          <details><summary>Who does SALT work with?</summary><p>We work with Urban Core Collective on projects like the Kent County health survey.</p></details>
+          <details><summary>How do I hear about news and events?</summary><p>Check <a href="#updates">Updates</a> and follow @salt.studentpower on Instagram.</p></details>
+          <details><summary>My question isn’t here.</summary><p>Send us a message on Instagram and we’ll get back to you.</p></details>
+        </div>
       </div>
     </div>
   </div>
@@ -181,13 +312,15 @@ footer a{color:var(--yellow)}
 <footer>
   <div class="wrap">
     <p><strong>SALT: Student Association for Leadership and Transformation</strong></p>
+    <p>Listen. Lead. Transform.</p>
     <p>Instagram: <a href="https://www.instagram.com/salt.studentpower/" rel="noopener">@salt.studentpower</a></p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var names=['home','about','campaigns','join'];
+  var names=['home','about','updates','campaigns','gallery','join'];
+  function jump(){window.scrollTo({top:0,left:0,behavior:'instant'})}
   var views={};
   names.forEach(function(n){views[n]=document.getElementById('v-'+n)});
   var links=document.querySelectorAll('nav a');
@@ -195,7 +328,7 @@ footer a{color:var(--yellow)}
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function route(){var h=location.hash.slice(1);return names.indexOf(h)<0?'home':h}
-  function mark(h){links.forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  function mark(h){links.forEach(function(a){if(a.getAttribute('href')==='#'+(h==='campaigns'?'updates':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   function shownName(){return names.filter(function(n){return !views[n].hidden})[0]}
   function snap(el){var cs=getComputedStyle(el);return{opacity:cs.opacity,transform:cs.transform}}
   function stop(){names.forEach(function(n){views[n].getAnimations().forEach(function(a){a.cancel()})})}
@@ -207,7 +340,7 @@ footer a{color:var(--yellow)}
     mark(target);
     if(instant||reduce.matches||!el.animate||!from){
       stop();swap(target);
-      if(!instant){window.scrollTo(0,0);focusTitle(target)}
+      if(!instant){jump();focusTitle(target)}
       return;
     }
     if(from===target){
@@ -225,7 +358,7 @@ footer a{color:var(--yellow)}
       if(my!==token)return;
       out.cancel();
       swap(target);
-      window.scrollTo(0,0);
+      jump();
       el.animate(
         [{opacity:0,transform:'translateX('+(dir*DIST)+'px)'},{opacity:1,transform:'none'}],
         {duration:IN,easing:'cubic-bezier(.2,.8,.2,1)'}
@@ -236,6 +369,50 @@ footer a{color:var(--yellow)}
 
   window.addEventListener('hashchange',function(){go(route(),false)});
   go(route(),true);
+})();
+
+/* Events and photos. Edit the two lists below; no backend needed. */
+(function(){
+  // EVENTS: one line per event, for example:
+  // {date:'2027-01-15',time:'4:00 PM',place:'Room 12',title:'General meeting',details:'What to expect',link:'https://example.com',linkText:'RSVP'},
+  // Past events hide themselves automatically.
+  var EVENTS=[
+  ];
+  // PHOTOS: upload images to a folder named photos in your GitHub repo, then add a line for each, for example:
+  // {src:'photos/meeting.jpg',alt:'Students at a SALT meeting'},
+  var PHOTOS=[
+  ];
+
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+
+  var ev=document.getElementById('events'),none=document.getElementById('no-events'),n=new Date();
+  var today=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  var up=EVENTS.filter(function(e){return e.date>=today}).sort(function(a,b){return a.date<b.date?-1:1});
+  if(up.length){
+    none.hidden=true;
+    up.forEach(function(e){
+      var d=new Date(e.date+'T00:00:00'),it=el('div','item'),st=el('div','stub'),body=el('div');
+      st.appendChild(el('span','',d.toLocaleDateString('en-US',{month:'short'})));
+      st.appendChild(el('b','',String(d.getDate())));
+      body.appendChild(el('h3','',e.title));
+      var meta=[e.time,e.place].filter(Boolean).join(', ');
+      if(meta)body.appendChild(el('p','',meta));
+      if(e.details)body.appendChild(el('p','',e.details));
+      if(e.link){var a=el('a','btn',e.linkText||'More info');a.href=e.link;a.rel='noopener';body.appendChild(a)}
+      it.appendChild(st);it.appendChild(body);ev.appendChild(it);
+    });
+  }
+
+  var g=document.getElementById('photos'),np=document.getElementById('no-photos');
+  if(PHOTOS.length){
+    np.hidden=true;
+    PHOTOS.forEach(function(p){
+      var f=el('figure'),i=new Image();
+      i.src=p.src;i.alt=p.alt||'';i.loading='lazy';
+      i.onerror=function(){f.remove();if(!g.children.length)np.hidden=false};
+      f.appendChild(i);g.appendChild(f);
+    });
+  }
 })();
 </script>
 </body>
