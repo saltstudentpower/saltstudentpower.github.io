@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SALT: Student Association for Leadership and Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f47b5;--deep:#0b2a6f;--sky:#8fb8e8;--yellow:#ffc700;--paper:#f4f8fd;--ink:#0d1b3d;
+  --bg:var(--paper);--text:var(--ink);--head:var(--blue);--bar:var(--paper);
+  --display:'Dela Gothic One',Impact,'Arial Black',sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1430;--text:#eaf1fc;--head:var(--yellow);--bar:#0a1430}}
+:root[data-theme="dark"]{--bg:#0a1430;--text:#eaf1fc;--head:var(--yellow);--bar:#0a1430}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:20}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+p{margin:0 0 1rem;max-width:38rem}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bar);border-bottom:4px solid var(--yellow)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.6rem;padding-bottom:.6rem;flex-wrap:wrap}
+.mark{display:inline-block;background:var(--yellow);color:var(--blue);font-family:var(--display);font-size:1.5rem;line-height:1;padding:.4rem .7rem;text-decoration:none}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{font-weight:700;text-decoration:none;padding:.45rem .8rem;border-bottom:4px solid transparent}
+nav a:hover{border-color:var(--sky)}
+nav a[aria-current="page"]{border-color:var(--yellow);background:rgba(255,199,0,.18)}
+
+/* page transitions: sliding is done in the script, this stops the slide from causing sideways scroll */
+main{overflow-x:hidden;overflow-x:clip}
+
+/* home */
+.hero{background:var(--yellow);color:var(--blue);padding:2.5rem 0 2rem}
+.hero h1{font-size:clamp(6rem,30vw,16rem);line-height:.85;letter-spacing:-.02em}
+.hero .full{margin:1.25rem 0 .75rem;font-weight:700;font-size:clamp(1.1rem,3.4vw,1.7rem);color:var(--ink);line-height:1.2;max-width:34rem}
+.hero .tag{color:var(--ink);font-size:1.15rem;max-width:30rem;margin:0}
+.ticker{background:var(--blue);color:var(--yellow);overflow:hidden;white-space:nowrap;padding:.9rem 0}
+.ticker div{display:inline-flex;gap:1.5rem;align-items:center;font-family:var(--display);font-size:1.6rem;animation:slide 26s linear infinite}
+.ticker i{width:.9rem;height:.9rem;background:var(--yellow);display:inline-block}
+@keyframes slide{to{transform:translateX(-50%)}}
+.now{background:var(--sky);color:var(--ink);padding:3rem 0}
+.now h2{font-size:clamp(1.9rem,6vw,3.2rem);color:var(--deep);max-width:30rem;margin-bottom:1rem}
+.go{display:grid;gap:0;margin:0}
+.go a{display:block;padding:2rem 1.5rem;text-decoration:none;min-height:11rem}
+.go h3{font-size:2rem;margin-bottom:.5rem}
+.go p{margin:0}
+.go a:hover h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.go .a{background:var(--blue);color:#fff}.go .a h3{color:var(--yellow)}
+.go .b{background:var(--yellow);color:var(--ink)}.go .b h3{color:var(--blue)}
+.go .c{background:var(--deep);color:#fff}.go .c h3{color:var(--sky)}
+@media (min-width:48rem){.go{grid-template-columns:2fr 1fr 1fr}}
+
+/* buttons */
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:.9rem 1.5rem;border:3px solid var(--blue);text-decoration:none}
+.btn:hover{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+.btn.y{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.btn.y:hover{background:#fff;border-color:#fff}
+
+/* inner pages */
+.page{padding:3rem 0 4rem}
+.page h1{font-size:clamp(2.4rem,9vw,4.5rem);color:var(--head);margin-bottom:1.25rem}
+.lead{font-size:1.3rem;font-weight:600;max-width:34rem}
+.rows{margin-top:2.5rem}
+.row{display:grid;gap:.5rem;padding:1.5rem 0;border-top:8px solid var(--yellow)}
+.row h2{font-size:clamp(2rem,7vw,3rem);color:var(--head)}
+.row p{margin:0}
+@media (min-width:48rem){.row{grid-template-columns:16rem 1fr;gap:2rem;align-items:baseline}}
+.blue{background:var(--blue);color:#fff}
+.blue h1,.blue h2,.blue h3{color:var(--yellow)}
+.blue ul{margin:0 0 2rem;padding-left:1.25rem}
+.blue li{margin:.35rem 0}
+.blue h2{font-size:1.6rem;margin:1.75rem 0 .75rem}
+
+footer{background:var(--deep);color:#eaf1fc;padding:2rem 0}
+footer p{margin:.25rem 0}
+footer a{color:var(--yellow)}
+
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+</style>
+<noscript><style>[hidden]{display:block!important}</style></noscript>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="SALT home">SALT</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#campaigns">Health survey</a><a href="#join">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="v-home" class="view">
+    <section class="hero">
+      <div class="wrap">
+        <h1>SALT</h1>
+        <p class="full">Student Association for Leadership and Transformation</p>
+        <p class="tag">Students leading change in our schools and communities.</p>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>Listen</span><i></i><span>Lead</span><i></i><span>Transform</span><i></i>
+        <span>Listen</span><i></i><span>Lead</span><i></i><span>Transform</span><i></i>
+        <span>Listen</span><i></i><span>Lead</span><i></i><span>Transform</span><i></i>
+        <span>Listen</span><i></i><span>Lead</span><i></i><span>Transform</span><i></i>
+      </div>
+    </div>
+    <section class="now">
+      <div class="wrap">
+        <h2>What affects your health?</h2>
+        <p>We’re helping gather answers for the Kent County health survey. It takes about 15 minutes and it’s anonymous.</p>
+        <a class="btn" href="#campaigns">See the survey</a>
+      </div>
+    </section>
+    <div class="go">
+      <a class="a" href="#about"><h3>About us</h3><p>Who we are and how we work.</p></a>
+      <a class="b" href="#campaigns"><h3>Health survey</h3><p>Our current campaign.</p></a>
+      <a class="c" href="#join"><h3>Get involved</h3><p>Follow along and join in.</p></a>
+    </div>
+  </div>
+
+  <div id="v-about" class="view" hidden>
+    <div class="page">
+      <div class="wrap">
+        <h1 tabindex="-1">About SALT</h1>
+        <p class="lead">SALT is a student-led group where young people build leadership skills and use them to improve their schools and communities.</p>
+        <p>We listen to students, name what matters most to them, and organize to make it happen. Every member has a voice and a role.</p>
+        <div class="rows">
+          <div class="row"><h2>Listen</h2><p>We ask students what their communities need and what they want changed.</p></div>
+          <div class="row"><h2>Lead</h2><p>Members grow as leaders by running meetings, projects, and campaigns.</p></div>
+          <div class="row"><h2>Transform</h2><p>We turn student priorities into real action and keep track of what changes.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-campaigns" class="view" hidden>
+    <div class="page blue">
+      <div class="wrap">
+        <h1 tabindex="-1">What affects your health?</h1>
+        <p class="lead">Take the 2026 Kent County Community Health Needs Assessment survey.</p>
+        <p>We’re working with Urban Core Collective to hear from people across Kent County. It takes about 15 minutes, your answers are anonymous, and you can skip any question.</p>
+        <h2>Health is about:</h2>
+        <ul>
+          <li>Where we live</li>
+          <li>What food we can access</li>
+          <li>Transportation and how we get around</li>
+          <li>Our jobs and income</li>
+          <li>Our physical and mental health</li>
+          <li>Our relationships and community</li>
+        </ul>
+        <a class="btn y" href="https://kentcountyhealthconnect.org" rel="noopener">Learn more about the CHNA</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-join" class="view" hidden>
+    <div class="page">
+      <div class="wrap">
+        <h1 tabindex="-1">Get involved</h1>
+        <p class="lead">The easiest way to find out what’s happening is to follow us on Instagram.</p>
+        <p>Send us a message there if you want to join, bring SALT to your school, or work with us on a project.</p>
+        <a class="btn" href="https://www.instagram.com/salt.studentpower/" rel="noopener">Follow @salt.studentpower</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>SALT: Student Association for Leadership and Transformation</strong></p>
+    <p>Instagram: <a href="https://www.instagram.com/salt.studentpower/" rel="noopener">@salt.studentpower</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var names=['home','about','campaigns','join'];
+  var views={};
+  names.forEach(function(n){views[n]=document.getElementById('v-'+n)});
+  var links=document.querySelectorAll('nav a');
+  var OUT=180,IN=260,DIST=48,token=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function route(){var h=location.hash.slice(1);return names.indexOf(h)<0?'home':h}
+  function mark(h){links.forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  function shownName(){return names.filter(function(n){return !views[n].hidden})[0]}
+  function snap(el){var cs=getComputedStyle(el);return{opacity:cs.opacity,transform:cs.transform}}
+  function stop(){names.forEach(function(n){views[n].getAnimations().forEach(function(a){a.cancel()})})}
+  function swap(h){names.forEach(function(n){views[n].hidden=(n!==h)})}
+  function focusTitle(h){var t=views[h].querySelector('h1');if(t)t.focus({preventScroll:true})}
+
+  function go(target,instant){
+    var my=++token,from=shownName(),el=views[target];
+    mark(target);
+    if(instant||reduce.matches||!el.animate||!from){
+      stop();swap(target);
+      if(!instant){window.scrollTo(0,0);focusTitle(target)}
+      return;
+    }
+    if(from===target){
+      var s0=snap(el);stop();
+      el.animate([s0,{opacity:1,transform:'none'}],{duration:IN,easing:'cubic-bezier(.2,.8,.2,1)'});
+      return;
+    }
+    var dir=names.indexOf(target)>names.indexOf(from)?1:-1;
+    var s=snap(views[from]);stop();
+    var out=views[from].animate(
+      [s,{opacity:0,transform:'translateX('+(-dir*DIST)+'px)'}],
+      {duration:OUT,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}
+    );
+    out.finished.then(function(){
+      if(my!==token)return;
+      out.cancel();
+      swap(target);
+      window.scrollTo(0,0);
+      el.animate(
+        [{opacity:0,transform:'translateX('+(dir*DIST)+'px)'},{opacity:1,transform:'none'}],
+        {duration:IN,easing:'cubic-bezier(.2,.8,.2,1)'}
+      );
+      focusTitle(target);
+    }).catch(function(){});
+  }
+
+  window.addEventListener('hashchange',function(){go(route(),false)});
+  go(route(),true);
+})();
+</script>
+</body>
+</html>
